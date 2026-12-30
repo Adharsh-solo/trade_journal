@@ -316,3 +316,11 @@ class TradeAPITests(APITestCase):
         for field in ("entry_price", "exit_price", "profit_loss"):
             self.assertIn(field, bad_res.data)
 
+    def test_ping_endpoint_returns_ok_without_password(self):
+        get_res = self.client.get("/ping/")
+        self.assertEqual(get_res.status_code, status.HTTP_200_OK)
+        self.assertEqual(get_res.json(), {"status": "ok"})
+
+        head_res = self.client.head("/ping/")
+        self.assertEqual(head_res.status_code, status.HTTP_200_OK)
+
