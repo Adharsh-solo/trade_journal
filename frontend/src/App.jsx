@@ -9,6 +9,7 @@ import {
 } from "./api.js";
 import CloseJournalModal from "./components/CloseJournalModal.jsx";
 import ConfirmModal from "./components/ConfirmModal.jsx";
+import IntroSplash from "./components/IntroSplash.jsx";
 import PageLoader from "./components/PageLoader.jsx";
 import PasswordGate from "./components/PasswordGate.jsx";
 import ProfileView from "./components/ProfileView.jsx";
@@ -54,6 +55,7 @@ export default function App() {
   const [password, setPassword] = useState(() => readSavedPassword());
   const [unlocked, setUnlocked] = useState(false);
   const [initializing, setInitializing] = useState(() => Boolean(readSavedPassword()));
+  const [showIntro, setShowIntro] = useState(true);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
 
@@ -300,6 +302,10 @@ export default function App() {
     setNotice("");
   };
 
+  if (showIntro) {
+    return <IntroSplash onFinish={() => setShowIntro(false)} />;
+  }
+
   if (initializing) {
     return <PageLoader />;
   }
@@ -319,12 +325,11 @@ export default function App() {
       <header className="topbar">
         <div className="topbar-left">
           <div className="topbar-brand">
-            <div className="brand-mark brand-mark-sm" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M4 17l5-5 4 4 7-8" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M16 8h4v4" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
+            <img
+              src="/solo_trade.jpeg"
+              alt="Solo Trades"
+              className="brand-logo brand-logo-sm"
+            />
             <h1>Solo Trades</h1>
           </div>
 

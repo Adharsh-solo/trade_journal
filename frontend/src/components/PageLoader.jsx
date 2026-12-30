@@ -13,12 +13,11 @@ export default function PageLoader() {
       <div className="loader-card">
         <div className="loader-mark-wrap">
           <div className="loader-ring" aria-hidden="true" />
-          <div className="brand-mark loader-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M4 17l5-5 4 4 7-8" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M16 8h4v4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
+          <img
+            src="/solo_trade.jpeg"
+            alt="Solo Trades"
+            className="brand-logo loader-brand-logo"
+          />
         </div>
         <h2 className="loader-title">Solo Trades</h2>
         <p className="loader-text">

@@ -121,6 +121,14 @@ export default function ProfileView({
 
   return (
     <div className="profile-view">
+      <div className="profile-picture-wrap">
+        <img
+          src="/solo_trade.jpeg"
+          alt="Solo Trades"
+          className="profile-picture"
+        />
+      </div>
+
       <section className="profile-hero">
         <div className="profile-hero-lead">
           <div className="profile-avatar" aria-hidden="true">
