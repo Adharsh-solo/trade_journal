@@ -122,7 +122,7 @@ class TradeAPITests(APITestCase):
 
     # --- Ordering & month filter tests ---
 
-    def test_list_orders_newest_first_and_filters_by_month(self):
+    def test_list_orders_oldest_first_and_filters_by_month(self):
         t_nov = Trade.objects.create(
             date="2026-11-28",
             stock="INFY",
@@ -149,12 +149,12 @@ class TradeAPITests(APITestCase):
         self.assertEqual(res_all.status_code, status.HTTP_200_OK)
         self.assertEqual(
             [row["id"] for row in res_all.data],
-            [t_dec_2.id, t_dec_1.id, t_nov.id],
+            [t_nov.id, t_dec_1.id, t_dec_2.id],
         )
 
         res_dec = self.client.get(f"{self.url}?month=2026-12", **AUTH_HEADERS)
         self.assertEqual(res_dec.status_code, status.HTTP_200_OK)
-        self.assertEqual([row["id"] for row in res_dec.data], [t_dec_2.id, t_dec_1.id])
+        self.assertEqual([row["id"] for row in res_dec.data], [t_dec_1.id, t_dec_2.id])
 
         res_bad = self.client.get(f"{self.url}?month=2026-13", **AUTH_HEADERS)
         self.assertEqual(res_bad.status_code, status.HTTP_400_BAD_REQUEST)

@@ -32,7 +32,7 @@ class Trade(models.Model):
     is_closed = models.BooleanField(default=False)
 
     class Meta:
-        ordering = ["-date", "-id"]
+        ordering = ["date", "id"]
 
     def __str__(self) -> str:
         return f"{self.date} {self.stock} ({self.profit_loss})"

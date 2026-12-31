@@ -44,10 +44,10 @@ function savePassword(value) {
   }
 }
 
-function sortTradesNewestFirst(list) {
+function sortTradesOldestFirst(list) {
   return [...list].sort((a, b) => {
-    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-    return b.id - a.id;
+    if (a.date !== b.date) return a.date > b.date ? 1 : -1;
+    return a.id - b.id;
   });
 }
 
@@ -87,7 +87,7 @@ export default function App() {
 
     try {
       const data = await fetchTrades(candidatePassword);
-      setTrades(sortTradesNewestFirst(data));
+      setTrades(sortTradesOldestFirst(data));
       setPassword(candidatePassword);
       savePassword(candidatePassword);
       setUnlocked(true);
@@ -198,7 +198,7 @@ export default function App() {
     setNotice("");
     try {
       const created = await createTrade(password, payload);
-      setTrades((prev) => sortTradesNewestFirst([created, ...prev]));
+      setTrades((prev) => sortTradesOldestFirst([...prev, created]));
     } catch (err) {
       if (!handleAuthFailure(err)) setError(err.message);
       throw err;
@@ -211,7 +211,7 @@ export default function App() {
     try {
       const updated = await updateTrade(password, id, payload);
       setTrades((prev) =>
-        sortTradesNewestFirst(prev.map((item) => (item.id === id ? updated : item)))
+        sortTradesOldestFirst(prev.map((item) => (item.id === id ? updated : item)))
       );
     } catch (err) {
       if (!handleAuthFailure(err)) setError(err.message);
@@ -242,7 +242,7 @@ export default function App() {
     try {
       const result = await closeJournal(password, monthFilter);
       const updated = await fetchTrades(password);
-      setTrades(sortTradesNewestFirst(updated));
+      setTrades(sortTradesOldestFirst(updated));
       setCloseModalOpen(false);
       setMonthFilter("");
 
@@ -269,7 +269,7 @@ export default function App() {
     try {
       const result = await reopenJournalMonth(password, reopenTarget.yearMonth);
       const updated = await fetchTrades(password);
-      setTrades(sortTradesNewestFirst(updated));
+      setTrades(sortTradesOldestFirst(updated));
       setSelectedArchiveMonth("");
       setReopenTarget(null);
       setView("journal");
