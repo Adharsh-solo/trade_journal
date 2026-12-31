@@ -7,6 +7,7 @@ import {
 } from "../format.js";
 import SummaryBar from "./SummaryBar.jsx";
 import TradeTable from "./TradeTable.jsx";
+import WinRateCharts from "./WinRateCharts.jsx";
 
 function formatMonthOnly(yearMonth) {
   const [y, m] = yearMonth.split("-").map(Number);
@@ -114,6 +115,11 @@ export default function ProfileView({
         <SummaryBar
           summary={activeMonthGroup.summary}
           monthLabel={activeMonthGroup.fullLabel}
+        />
+
+        <WinRateCharts
+          trades={activeMonthGroup.trades}
+          monthFilter={activeMonthGroup.yearMonth}
         />
       </div>
     );
